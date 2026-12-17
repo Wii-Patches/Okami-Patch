@@ -27,89 +27,89 @@ typedef unsigned short u16;
 typedef unsigned int u32;
 typedef signed short s16;
 
-#define M_CC 1
-#define M_GC 2
+#define M_CC      1
+#define M_GC      2
 
-#define SI_BASE 0xCD006400u
+#define SI_BASE   0xCD006400u
 #define SI_OUT(c) (*(volatile u32 *)(SI_BASE + 12 * (c)))
 #define SI_INH(c) (*(volatile u32 *)(SI_BASE + 4 + 12 * (c)))
 #define SI_INL(c) (*(volatile u32 *)(SI_BASE + 8 + 12 * (c)))
-#define SI_POLL (*(volatile u32 *)(SI_BASE + 0x30))
-#define SI_SR (*(volatile u32 *)(SI_BASE + 0x38))
+#define SI_POLL   (*(volatile u32 *)(SI_BASE + 0x30))
+#define SI_SR     (*(volatile u32 *)(SI_BASE + 0x38))
 
-#define POLL_CMD 0x00400300u /* "status request", analog mode 3, no rumble */
+#define POLL_CMD  0x00400300u /* "status request", analog mode 3, no rumble */
 
 /* WPADStatus offsets */
-#define B_BTN 0x00
-#define B_ACC 0x02
-#define B_OBJ 0x08
-#define B_DEV 0x28
-#define B_ERR 0x29
-#define B_EXT 0x2A
-#define B_NSTK 0x30 /* Nunchuk stick: x, then y */
+#define B_BTN     0x00
+#define B_ACC     0x02
+#define B_OBJ     0x08
+#define B_DEV     0x28
+#define B_ERR     0x29
+#define B_EXT     0x2A
+#define B_NSTK    0x30 /* Nunchuk stick: x, then y */
 
 /* Classic Controller report inside the status */
-#define CL_BTN 0x2A
-#define CL_LX 0x2C
-#define CL_LY 0x2E
-#define CL_RX 0x30
-#define CL_RY 0x32
+#define CL_BTN    0x2A
+#define CL_LX     0x2C
+#define CL_LY     0x2E
+#define CL_RX     0x30
+#define CL_RY     0x32
 
 /* Wii Remote button bits */
-#define W_LEFT 0x0001
-#define W_RIGHT 0x0002
-#define W_DOWN 0x0004
-#define W_UP 0x0008
-#define W_PLUS 0x0010
-#define W_TWO 0x0100
-#define W_ONE 0x0200
-#define W_B 0x0400
-#define W_A 0x0800
-#define W_MINUS 0x1000
-#define W_Z 0x2000
-#define W_C 0x4000
-#define W_HOME 0x8000
+#define W_LEFT    0x0001
+#define W_RIGHT   0x0002
+#define W_DOWN    0x0004
+#define W_UP      0x0008
+#define W_PLUS    0x0010
+#define W_TWO     0x0100
+#define W_ONE     0x0200
+#define W_B       0x0400
+#define W_A       0x0800
+#define W_MINUS   0x1000
+#define W_Z       0x2000
+#define W_C       0x4000
+#define W_HOME    0x8000
 
 /* Classic Controller button bits as the Wii Remote reports them */
-#define CC_UP 0x0001
-#define CC_LEFT 0x0002
-#define CC_ZR 0x0004
-#define CC_X 0x0008
-#define CC_A 0x0010
-#define CC_Y 0x0020
-#define CC_B 0x0040
-#define CC_ZL 0x0080
-#define CC_R 0x0200
-#define CC_PLUS 0x0400
-#define CC_HOME 0x0800
-#define CC_MINUS 0x1000
-#define CC_L 0x2000
-#define CC_DOWN 0x4000
-#define CC_RIGHT 0x8000
+#define CC_UP     0x0001
+#define CC_LEFT   0x0002
+#define CC_ZR     0x0004
+#define CC_X      0x0008
+#define CC_A      0x0010
+#define CC_Y      0x0020
+#define CC_B      0x0040
+#define CC_ZL     0x0080
+#define CC_R      0x0200
+#define CC_PLUS   0x0400
+#define CC_HOME   0x0800
+#define CC_MINUS  0x1000
+#define CC_L      0x2000
+#define CC_DOWN   0x4000
+#define CC_RIGHT  0x8000
 
 /* GameCube pad button word (the high half of the first response word) */
-#define PAD_LEFT 0x0001
+#define PAD_LEFT  0x0001
 #define PAD_RIGHT 0x0002
-#define PAD_DOWN 0x0004
-#define PAD_UP 0x0008
-#define PAD_Z 0x0010
-#define PAD_R 0x0020
-#define PAD_L 0x0040
-#define PAD_A 0x0100
-#define PAD_B 0x0200
-#define PAD_X 0x0400
-#define PAD_Y 0x0800
+#define PAD_DOWN  0x0004
+#define PAD_UP    0x0008
+#define PAD_Z     0x0010
+#define PAD_R     0x0020
+#define PAD_L     0x0040
+#define PAD_A     0x0100
+#define PAD_B     0x0200
+#define PAD_X     0x0400
+#define PAD_Y     0x0800
 #define PAD_START 0x1000
 
 /* IR camera geometry measured from a real Wii Remote: the two sensor-bar dots
  * sit 0x89 apart around x = 0x1FF, y = 0x13B when the remote points at the
  * middle of the screen; the whole screen is about +-0x130 / +-0xF0 from there. */
-#define IR_CX 0x1FF
-#define IR_CY 0x13B
+#define IR_CX     0x1FF
+#define IR_CY     0x13B
 #define IR_HALF_W 0x130
 #define IR_HALF_H 0xF0
-#define IR_DOT_R 0x44
-#define IR_DOT_L 0x45
+#define IR_DOT_R  0x44
+#define IR_DOT_L  0x45
 
 #ifdef DEBUG_COUNTERS /* lab builds only: calls, classic seen, pad seen */
 #define DBG(i) (((volatile u32 *)DEBUG_COUNTERS)[(i)]++)
@@ -117,7 +117,7 @@ typedef signed short s16;
 #define DBG(i) ((void)0)
 #endif
 
-#define SWING_ACC 0x180   /* about 3.7 g (the status reads 0x68 at 1 g) */
+#define SWING_ACC 0x180 /* about 3.7 g (the status reads 0x68 at 1 g) */
 
 static inline u32 tbl(void)
 {
@@ -127,8 +127,15 @@ static inline u32 tbl(void)
     return t;
 }
 
-static inline u16 rd16(const u8 *p) { return (u16)((p[0] << 8) | p[1]); }
-static inline void wr16(u8 *p, u16 v) { p[0] = v >> 8; p[1] = v; }
+static inline u16 rd16(const u8 *p)
+{
+    return (u16)((p[0] << 8) | p[1]);
+}
+static inline void wr16(u8 *p, u16 v)
+{
+    p[0] = v >> 8;
+    p[1] = v;
+}
 
 static inline int clamp(int v, int lim)
 {
@@ -138,8 +145,7 @@ static inline int clamp(int v, int lim)
 /* Dead zone, then scale to +-127. `range` is the full-deflection value. */
 static inline int stick8(int v, int dead, int range)
 {
-    if (v > -dead && v < dead)
-        return 0;
+    if (v > -dead && v < dead) return 0;
     v = v > 0 ? v - dead : v + dead;
     return clamp(v * 127 / (range - dead), 127);
 }
@@ -152,23 +158,21 @@ static inline void poller(void)
     int c;
 
     for (c = 0; c < 4; c++)
-        if (SI_OUT(c) != POLL_CMD)
-            SI_OUT(c) = POLL_CMD;
+        if (SI_OUT(c) != POLL_CMD) SI_OUT(c) = POLL_CMD;
     SI_SR = (SI_SR & 0x0F0F0F0Fu) | 0x80000000u;
     p = SI_POLL;
     if ((p & 0xFF) != 0xFF || !(p & 0xFF00)) {
         p |= 0xFF;
-        if (!(p & 0xFF00))
-            p |= 0x0100;
+        if (!(p & 0xFF00)) p |= 0x0100;
         SI_POLL = p;
     }
 }
 
 struct input {
-    u16 w;         /* Wii Remote button bits to add */
-    int swing;     /* shake the remote (the main-weapon attack) */
-    int lx, ly;    /* left stick, +-127, up/right positive */
-    int rx, ry;    /* right stick */
+    u16 w;      /* Wii Remote button bits to add */
+    int swing;  /* shake the remote (the main-weapon attack) */
+    int lx, ly; /* left stick, +-127, up/right positive */
+    int rx, ry; /* right stick */
 };
 
 static inline void from_classic(const u8 *b, struct input *in)
@@ -221,8 +225,7 @@ static inline int from_pad(struct input *in)
             break;
         }
     }
-    if (!found)
-        return 0;
+    if (!found) return 0;
     in->swing = 0;
     p = h >> 16;
     b = p;
@@ -244,8 +247,7 @@ static inline int from_pad(struct input *in)
     if (b & PAD_DOWN) w |= W_DOWN;
     if (b & PAD_LEFT) w |= W_LEFT;
     if (b & PAD_RIGHT) w |= W_RIGHT;
-    if ((b & (PAD_L | PAD_R | PAD_START)) == (PAD_L | PAD_R | PAD_START))
-        w |= W_HOME;
+    if ((b & (PAD_L | PAD_R | PAD_START)) == (PAD_L | PAD_R | PAD_START)) w |= W_HOME;
     in->w = w;
     in->lx = stick8((int)((h >> 8) & 0xFF) - 128, 12, 100);
     in->ly = stick8((int)(h & 0xFF) - 128, 12, 100);
@@ -280,7 +282,7 @@ static inline void apply(u8 *b, const struct input *in, int keep_remote_ir)
         wr16(b + B_ACC + 2, a);
         wr16(b + B_ACC + 4, 0x68 - a);
     } else if (!rd16(b + B_ACC) && !rd16(b + B_ACC + 2) && !rd16(b + B_ACC + 4))
-        wr16(b + B_ACC + 4, 0x68);                 /* resting remote, buttons up */
+        wr16(b + B_ACC + 4, 0x68); /* resting remote, buttons up */
     (void)keep_remote_ir;
     /* the pointer: two dots, as a sensor bar would give */
     cx = IR_CX - in->rx * IR_HALF_W / 127;
@@ -335,8 +337,7 @@ void pad_hook(u8 *b, const u8 *src)
         have = 1;
     }
 #endif
-    if (have)
-        apply(b, &in, 0);
+    if (have) apply(b, &in, 0);
 }
 
 #if MODE & M_GC
@@ -362,11 +363,11 @@ void pad_hook(u8 *b, const u8 *src)
  * table of channel control blocks), KPAD_SAMPLER (KPAD's sampling callback)
  * and KPAD_SAMPLES (samples to take per read).
  */
-#define WPAD_RESULT 0x8BC   /* -1 = no controller */
-#define WPAD_FORMAT 0x8B8
-#define WPAD_EXT_CB 0x8A0     /* extension callback (chan, device type) */
+#define WPAD_RESULT     0x8BC /* -1 = no controller */
+#define WPAD_FORMAT     0x8B8
+#define WPAD_EXT_CB     0x8A0 /* extension callback (chan, device type) */
 #define WPAD_CONNECT_CB 0x8A4 /* connect callback (chan, result) */
-#define WPAD_DEV 0x8C1        /* device type, 0xFD = no remote */
+#define WPAD_DEV        0x8C1 /* device type, 0xFD = no remote */
 
 static inline int pad_answers(void)
 {
@@ -374,8 +375,7 @@ static inline int pad_answers(void)
 
     poller();
     for (c = 0; c < 4; c++)
-        if (PAD_OK(SI_INH(c)))
-            return 1;
+        if (PAD_OK(SI_INH(c))) return 1;
     return 0;
 }
 
@@ -390,8 +390,7 @@ int fake_probe(u8 *ctrl, u32 *type)
 {
     void (*cb)(int, int);
 
-    if (!stand_in(ctrl))
-        return 0;
+    if (!stand_in(ctrl)) return 0;
     *(u32 *)(ctrl + WPAD_FORMAT) = 5;
     if (ctrl[WPAD_DEV] != 1) {
         /* First time: tell the game a Nunchuk was plugged in, through the
@@ -409,15 +408,12 @@ int fake_probe(u8 *ctrl, u32 *type)
          * connect callback (chained through KPAD's), so announce the
          * connection first. */
         cb = *(void (**)(int, int))(ctrl + WPAD_CONNECT_CB);
-        if (cb)
-            cb(0, 0);
+        if (cb) cb(0, 0);
 #endif
         cb = *(void (**)(int, int))(ctrl + WPAD_EXT_CB);
-        if (cb)
-            cb(0, 1);
+        if (cb) cb(0, 1);
     }
-    if (type)
-        *type = 1;
+    if (type) *type = 1;
     return 1;
 }
 
@@ -425,8 +421,7 @@ void kpad_wake(int chan)
 {
     int i;
 
-    if (chan != 0 || !stand_in(*(u8 *const *)WPAD_CHANS))
-        return;
+    if (chan != 0 || !stand_in(*(u8 *const *)WPAD_CHANS)) return;
     for (i = 0; i < KPAD_SAMPLES; i++)
         ((void (*)(int))KPAD_SAMPLER)(0);
 }
