@@ -12,10 +12,11 @@ only below 0x80001800 or from 0x80003000 up).  The first 0x20 bytes are skipped:
 the word at 0x80001800 is overwritten by the OS early on.  The controller
 routines hold no variables of their own.
 """
+
 CAVE_BASE = 0x80001820
 CAVE_LIMIT = 0x80003000
 
-PAD_BASE = 0x80001820          # controller hook trampolines
+PAD_BASE = 0x80001820  # controller hook trampolines
 PAD_END = 0x80003000
 
-WINDOWS = {'cc': (PAD_BASE, PAD_END), 'gc': (PAD_BASE, PAD_END), 'ccgc': (PAD_BASE, PAD_END)}
+WINDOWS = {"cc": (PAD_BASE, PAD_END), "gc": (PAD_BASE, PAD_END), "ccgc": (PAD_BASE, PAD_END)}
