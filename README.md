@@ -78,7 +78,7 @@ OKAMI_DOLS=... python3 tools/verify.py
 
 `lab/` holds the Dolphin test harness (GDB-stub memory access, pipe input).
 
-Copyright (c) 2026 quatric
+Copyright (c) 2026-2027 quatric
 
 
 ---
